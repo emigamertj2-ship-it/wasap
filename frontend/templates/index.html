@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>Print Server</title>
+
+
+<style>
+
+body{
+
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    padding:40px;
+
+}
+
+
+.container{
+
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    max-width:800px;
+    margin:auto;
+
+}
+
+
+h1{
+
+    text-align:center;
+
+}
+
+
+input{
+
+    padding:10px;
+
+}
+
+
+button{
+
+    padding:10px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+
+}
+
+
+.subir{
+
+    background:#2ecc71;
+    color:white;
+
+}
+
+
+.imprimir{
+
+    background:#3498db;
+    color:white;
+
+}
+
+
+.eliminar{
+
+    background:#e74c3c;
+    color:white;
+
+}
+
+
+.archivo{
+
+    background:#eeeeee;
+    padding:15px;
+    margin:10px 0;
+    border-radius:10px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<div class="container">
+
+
+<h1>
+🖨️ Print Server
+</h1>
+
+
+
+<h2>
+Subir documento
+</h2>
+
+
+<form action="/subir" method="post" enctype="multipart/form-data">
+
+
+<input 
+type="file"
+name="archivo"
+required
+>
+
+
+<button class="subir">
+
+Subir
+
+</button>
+
+
+</form>
+
+
+
+
+<h2>
+Archivos disponibles
+</h2>
+
+
+
+{% for archivo in archivos %}
+
+
+<div class="archivo">
+
+
+<b>
+📄 {{ archivo.nombre }}
+</b>
+
+
+<br>
+
+
+Tamaño:
+{{ archivo.tamaño }} KB
+
+
+<br>
+
+
+Fecha:
+{{ archivo.fecha }}
+
+
+<br><br>
+
+
+
+<a href="/imprimir/{{ archivo.nombre }}">
+
+<button class="imprimir">
+
+🖨 Imprimir
+
+</button>
+
+</a>
+
+
+
+<a href="/eliminar/{{ archivo.nombre }}">
+
+<button class="eliminar">
+
+🗑 Eliminar
+
+</button>
+
+</a>
+
+
+
+</div>
+
+
+
+{% else %}
+
+
+<p>
+No hay archivos cargados.
+</p>
+
+
+{% endfor %}
+
+
+
+</div>
+
+
+</body>
+
+
+</html>
